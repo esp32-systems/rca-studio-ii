@@ -1,6 +1,6 @@
 # Installing the RCA Studio II emulator
 
-The emulator runs on the Olimex ESP32-P4-PC board, or on a Windows or Linux PC. It needs RCA's ROM, which isn't included : `roms.md` says which, and where it goes.
+The emulator runs on the Olimex ESP32-P4-PC board, or on a Windows or Linux PC. It needs the consoles' ROMs, which aren't included : `roms.md` says which, and where they go.
 
 ## Installing it on the board
 
@@ -30,7 +30,7 @@ If you build it yourself, the file is `source/studio2/build/board/p4/firmware.fa
 
 Put the board's SD card in your PC.
 
-1. Make the directory `systems`, in it `roms`, and in that `rca-studio-ii`. Copy the ROM there : `roms.md`.
+1. Make the directory `systems`, in it `roms`, and in that `rca-studio-ii`. Copy the ROMs there : `roms.md`.
 2. Make the directory `rca-studio-ii` at the top, and copy the `.st2` files from `software` into it.
 
 Put the card back in the board and restart it.
@@ -52,9 +52,9 @@ sudo usermod -aG dialout $USER
 There is nothing to install: the emulator runs from its own folder.
 
 1. Unpack the Windows download into a folder, such as `C:\studio2`. Keep `studio2.exe` and `SDL3.dll` together.
-2. In that folder make the directories `roms` and, in it, `rca-studio-ii`. Copy the ROM there : `roms.md`.
-3. Double-click `studio2.exe`. With no cartridge you see a moving pattern on blue, and hear a beep.
+2. In that folder make the directories `roms` and, in it, `rca-studio-ii`. Copy the ROMs there : `roms.md`.
+3. Double-click `studio2.exe`. With no cartridge the screen is empty : press 3, for bowling.
 
 ### Starting a game
 
-Press F7, choose `software`, and then a game. `usage.md` has more.
+Press F7, choose `software`, and then a game. `usage.md` has the keys.

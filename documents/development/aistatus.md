@@ -1,0 +1,12 @@
+# Where it has got to
+
+For whoever picks this up. Read it first, then `plans.md`.
+
+**It works** on the PC, with all four consoles and every cartridge at hand. `plans.md` has what is left, and `../validation.md` what was tried.
+
+## The rules
+
+- `/aux/systems/common/reference.md` is how everything is done here.
+- **The board isn't yours.** `/aux/systems/board.md` says who has it.
+- **The ROMs, and cartridges by others, stay out of the repository.** They are in `build/roms/rca-studio-ii` and `/aux/systems/roms`.
+- **Hockey, Space Invaders and Combat are the owner's**, so they are in `software` (the owner, 31st December 2026).

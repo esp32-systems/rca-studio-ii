@@ -45,7 +45,7 @@ typedef struct {
 //      A line to be drawn. Its colours are numbers in st2_video.c's table.
 //
 #define COLOUR_WHITE    (7)                                                         // 0-7 : bit 0 is red, bit 1 blue and bit 2 green
-#define COLOUR_BACK     (8)                                                         // 8-11 : the CDP1862's and CDP1864's backgrounds, in the order that OUT 1 has them
+#define COLOUR_BACK     (8)                                                         // 8-11 : the Studio III's backgrounds, in OUT 1's order
 #define COLOUR_BLACK    (9)                                                         // (which is one of them)
 #define COLOUR_VISICOM  (12)                                                        // 12-15 : the Visicom's four
 typedef struct {

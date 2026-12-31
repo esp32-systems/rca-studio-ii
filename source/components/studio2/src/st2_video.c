@@ -72,7 +72,8 @@ static inline uint8_t *_Fill(uint8_t *to,uint32_t colour,int count) {
  */
 static void KEEPINRAM(_Do)(const MCHLINE *l) {
     MCHLINE *was = &seen[l->row];
-    const bool same = was->back == l->back && memcmp(was->pixels,l->pixels,MCH_BYTES) == 0 && memcmp(was->second,l->second,MCH_BYTES) == 0 && memcmp(was->colours,l->colours,MCH_BYTES) == 0;
+    const bool same = was->back == l->back && memcmp(was->pixels,l->pixels,MCH_BYTES) == 0 &&
+                      memcmp(was->second,l->second,MCH_BYTES) == 0 && memcmp(was->colours,l->colours,MCH_BYTES) == 0;
     if (same && !l->all) return;
     *was = *l;
     uint8_t *buffer = DSPRowBuffer(),*to = buffer;

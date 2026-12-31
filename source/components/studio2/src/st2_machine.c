@@ -79,7 +79,7 @@ static int model = MODEL_II;
 static const MCHMODEL *this = &models[MODEL_II];
 
 static bool isOn = false;                                                           // The display
-static bool hasColours = false;                                                     // The colour RAM has been written to. Until it is they are all white
+static bool hasColours = false;                                                     // The colour RAM has been written to : until then, all are white
 static int background = 0;                                                          // 0-3 : blue, black, green, red
 static uint8_t tone = 0;
 static bool drawing = false,drawAll = false;

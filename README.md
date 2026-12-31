@@ -1,21 +1,29 @@
-# RCA Studio II
+# RCA Studio II and III
 
-An emulator of the RCA Studio II, the games console that RCA designed in 1977 and 1978 to follow the Studio II, and never sold. It is for the Olimex ESP32-P4-PC board and the PC.
+An emulator of the RCA Studio II, the games console of 1977, and of its relatives, for the Olimex ESP32-P4-PC board and the PC.
 
-It has the colour picture, the tone, both keypads, cartridges, and a debugger. Two games and a test cartridge, which were written for it, are in `software`.
+It is four consoles :
 
-**It needs RCA's 2K ROM, which isn't here** : see [the ROM](documents/roms.md).
+| | |
+| --- | --- |
+| **Studio II** | Black and white, with a beep |
+| **Studio III** | In colour, with a tone. RCA designed it, and others sold it : the Conic M-1200, for one |
+| **Studio III PAL** | The European one, which was the Victory MPT-02 and others |
+| **Visicom COM-100** | Toshiba's, for Japan, with a colour picture of its own |
+
+It has the games that are built in, cartridges, both keypads, the CLEAR key, and a debugger. Hockey, Space Invaders and Combat, which Paul Robson wrote for the Studio II in 2000, are in `software`, with their sources.
+
+**It needs the consoles' ROMs, which aren't here** : see [the ROMs](documents/roms.md).
 
 | | |
 | --- | --- |
 | [Installing it](documents/install.md) | On the board, Linux or Windows |
-| [The ROM](documents/roms.md) | Which it needs, and where it goes |
+| [The ROMs](documents/roms.md) | Which it needs, and where they go |
 | [Using it](documents/usage.md) | The keys, the menu, cartridges, and building it |
-| [The keypads](documents/keypad.md) | Which keys they are |
-| [Star Swarm](documents/starswarm.md), [Planet Patrol](documents/patrol.md) | The games |
-| [Enhancements](documents/enhancements.md) | What a real one didn't have |
+| [Enhancements](documents/enhancements.md) | What the real ones didn't have |
 | [Limits](documents/limits.md) | What it doesn't do |
 | [The cartridge format](documents/st2format.md) | For making your own |
+| [Controlling it from the PC](documents/control.md) | `control.py` |
 | [What it was checked with](documents/validation.md) | |
 | [To do](documents/todo.md) | |
 

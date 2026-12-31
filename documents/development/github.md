@@ -1,6 +1,6 @@
 # GitHub, and putting it on the board
 
-The repository is https://github.com/esp32-systems/rca-studio-ii (it isn't made yet). `.github/workflows/build.yml` has GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
+The repository is https://github.com/esp32-systems/rca-studio-ii. `.github/workflows/build.yml` has GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
 
 | | |
 | --- | --- |
@@ -14,14 +14,14 @@ They are at the bottom of the run's page, under "Actions", and are kept for 90 d
 
 **First check that it basically works, on the PC and on the board** (the owner, 25th December 2026), with the commit that is to be released :
 
-1. On the PC, look at the picture that this leaves, which should be Star Swarm, being played. Then the same with no `-cart`, for the pattern :
+1. On the PC, look at the picture that this leaves, which should be Space Invaders :
 
 ```
-build/studio2 -headless -speed 0 -frames 200 -cart software/starswarm.st2 -hold L5@500-6000 -screenshot 1.ppm
+build/studio2 -headless -speed 0 -frames 400 -cart software/invaders.st2 -screenshot 1.ppm
 ```
 
-2. Run the tests in `tests.md`, with RCA's ROM. All should pass.
-3. When GitHub has built it, `python3 source/scripts/flash.py` puts its file on the board, if the owner says that the board can be used. Then the same, with `control.py` : `start`, `pad`, `shot`, and `cores` for the speed, which should be 61 frames a second.
+2. Run the tests in `tests.md`, which should all pass.
+3. When GitHub has built it, `python3 source/scripts/flash.py` puts its file on the board, if the owner says that the board can be used. Then the same, with `control.py` : `start`, `pad`, `shot`, and `cores` for the speed, which should be 60 frames a second.
 
 If all that is right :
 
