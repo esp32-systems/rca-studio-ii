@@ -32,15 +32,20 @@ Most games move with 2, 4, 6 and 8, and use 0 or 5 to fire or to start.
 
 **A gamepad** is a keypad : the first is the left one, unless "Gamepads" in the menu says otherwise. Its stick or pad is 2, 4, 6 and 8, and 1, 3, 7 and 9 between them. The bottom button is 5, the right one 0, the left one 1 and the top one 3. Start is CLEAR.
 
-## The three games in `software`
+## The eight games in `software`
 
-They are from https://github.com/paulscottrobson/studio2-games, which has others.
+They are from https://github.com/paulscottrobson/studio2-games, which has the Visicom's versions of some.
 
 | | |
 | --- | --- |
 | `hockey.st2` | 1 Hockey, 2 Soccer, 3 Pong or 4 Squash, then 8 Easy or 9 Hard. 0 serves, and 2 and 8 move the bats, on each keypad |
 | `invaders.st2` | 0 starts. 4 and 6 move, and 0 fires |
 | `combat.st2` | It asks for a game's number, on the right keypad, and its 0 starts. Each player has 2, 4, 6 and 8, and 0 fires |
+| `asteroids.st2` | The left pad's 5 starts each level. 4 and 6 turn, 2 moves and 0 fires, on either pad |
+| `berzerk.st2` | The left pad's 5 starts each level, and its other keys, 1 to 9, move the eight ways. The right pad's 0 fires |
+| `kaboom.st2` | On the left pad, 0 starts, and 4 and 6 move |
+| `pacman.st2` | On the left pad, 0 starts, 2 is up, and 4 and 6 are left and right. The right pad's 8 is down |
+| `scramble.st2` | 2, 4 or 6 for easy, medium or hard, then 6 starts each level. 2 is up, 8 down and 4 brakes. 0 fires, or drops a bomb if 4 is down |
 
 ## On a PC
 

@@ -11,7 +11,7 @@ It is four consoles :
 | **Studio III PAL** | The European one, which was the Victory MPT-02 and others |
 | **Visicom COM-100** | Toshiba's, for Japan, with a colour picture of its own |
 
-It has the games that are built in, cartridges, both keypads, the CLEAR key, and a debugger. Hockey, Space Invaders and Combat, which Paul Robson wrote for the Studio II in 2000, are in `software`, with their sources.
+It has the games that are built in, cartridges, both keypads, the CLEAR key, and a debugger. Eight games that Paul Robson wrote for the Studio II are in `software`, with their sources : Hockey, Space Invaders, Combat, Asteroids, Berzerk, Kaboom, Pacman and Scramble.
 
 **It needs the consoles' ROMs, which aren't here** : see [the ROMs](documents/roms.md).
 
