@@ -15,7 +15,7 @@
 | --- | --- |
 | `studio2` | The shape is `rca-studio-iv`'s `studio4`. The machine and the picture are new |
 | `cpu1802`, and the others | From `rca-studio-iv` |
-| `software` | The owner's own, of 2000 |
+| `software` | The owner's own, from https://github.com/paulscottrobson/studio2-games, as it was on 22nd September 2026 |
 
 ## Code by others
 

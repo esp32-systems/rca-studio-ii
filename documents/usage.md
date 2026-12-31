@@ -34,6 +34,8 @@ Most games move with 2, 4, 6 and 8, and use 0 or 5 to fire or to start.
 
 ## The three games in `software`
 
+They are from https://github.com/paulscottrobson/studio2-games, which has others.
+
 | | |
 | --- | --- |
 | `hockey.st2` | 1 Hockey, 2 Soccer, 3 Pong or 4 Squash, then 8 Easy or 9 Hard. 0 serves, and 2 and 8 move the bats, on each keypad |

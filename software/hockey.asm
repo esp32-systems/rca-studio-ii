@@ -34,7 +34,6 @@
 ;       $812    Ball Y Position (0-63)
 ;       $813    Ball Y Increment
 ;
-#define ldx(rn,v)  ldi (v) & 255 \ plo rn \ ldi (v) / 256 \ phi rn
 
 WinScore   = 10
 ServePoint = 6
@@ -58,7 +57,7 @@ BatTmr  = $8CF
 
         .include "1802.inc"
         .org    400h
-        .db     High(StartGame),Low(StartGame)
+        .db     >(StartGame),<(StartGame)
 
 Start:  ldi     $08                     ; RF points to video RAM
         phi     rf
@@ -69,7 +68,7 @@ Start:  ldi     $08                     ; RF points to video RAM
         inc     rf
         str     rf                      ; Zero Right Score
         inc     rf
-        ldi     Low(SndTmr)             ; Set RA to beep timer
+        ldi     <(SndTmr)             ; Set RA to beep timer
         plo     ra
 
         sex     r3                      ; decide on which game
@@ -94,12 +93,12 @@ _SetGame:                               ; Set Game Type
         str     rf
         ldi     30                      ; beep to player
         str     ra
-        ldi     Low(BallX)              ; Set Ball Position (default value)
+        ldi     <(BallX)              ; Set Ball Position (default value)
         plo     rf                      ; on the left hand side first time
         ldi     ServePoint              ; around
         str     rf
 
-        ldi     Low(BatSize)            ; Bat size 8 (Easy,5) 9 (Hard,3)
+        ldi     <(BatSize)            ; Bat size 8 (Easy,5) 9 (Hard,3)
         plo     rf
 _SelectSize:
         out     2
@@ -125,7 +124,7 @@ NewPoint:
 ;                             Draw the game frame
 ; ***************************************************************************
 
-        ldi     Low(Type)               ; Read game type into RB.1
+        ldi     <(Type)               ; Read game type into RB.1
         plo     rf
         ldn     rf
         phi     rb
@@ -240,19 +239,22 @@ _EndScore:
 ;                       Initialise the paddles
 ; ***************************************************************************
 
-        ldx(rc,PadInfo)                 ; set up RC to point to paddle data
+		ldi		<padInfo
+		plo		rc
+		ldi 	>padInfo
+		phi 	rc
 
-        ldi     Low(BatSize)            ; Read Batsize into R5.1
+        ldi     <(BatSize)            ; Read Batsize into R5.1
         plo     rf
         ldn     rf
         phi     r5
 
-        ldi     Low(Paddles)            ; RF to point to paddle position memory
+        ldi     <(Paddles)            ; RF to point to paddle position memory
         plo     rf
 
         ghi     rf                      ; Make R7 point to the game type
         phi     r7
-        ldi     Low(Type)
+        ldi     <(Type)
         plo     r7
      
 InitPaddle:
@@ -311,7 +313,7 @@ _NextPDraw:
 ;                  Initialise the Ball (Ball X already set up)
 ; ***************************************************************************
 
-        ldi     Low(BallX)              ; access X Ball at RF
+        ldi     <(BallX)              ; access X Ball at RF
         lda     rf                      ; read the X Ball position
         ani     $F8                     ; look at "byte" value of position
         bz      _IsLeft                 ; if zero, on the left hand side
@@ -327,7 +329,11 @@ _IsLeft:sdi     1                       ; now 1 left, -1 right
         inc     rf
         ldi     -1                      ; Ball always serves "up"
         str     rf
-        ldx(r4,BallDraw)                ; R4 is the drawing subroutine
+
+		ldi 	>BallDraw				; R4 is the drawing subroutine
+		phi 	r4
+		ldi 	<BallDraw
+		plo 	r4
         sep     r4                      ; call it to draw Ball
 
         sex     r3                      ; wait for either key '0'
@@ -352,7 +358,7 @@ BallDraw:
         phi     r5
         ghi     rf                      ; point R6 to the Y Ball Position
         phi     r6
-        ldi     Low(BallY)
+        ldi     <(BallY)
         plo     r6
         ldn     r6                      ; read Y position
         ani     $3E                     ; value 0,2,4,6,8...62
@@ -373,9 +379,9 @@ BallDraw:
         plo     r5                      ; put into R5
 
         ldn     r6                      ; read X position
-        ori     Low(MaskTable)          ; make R6 point to the mask
+        ori     <(MaskTable)          ; make R6 point to the mask
         plo     r6
-        ldi     High(MaskTable)
+        ldi     >(MaskTable)
         phi     r6
         ldn     r6                      ; read mask
         phi     rb                      ; put in RB.1
@@ -385,7 +391,7 @@ BallDraw:
         ghi     rb                      ; re read the mask
         and                             ; AND with the screen. Zero if collision
         sep     r3
-        lbr     BallDraw
+        br     BallDraw
 
 
 ; ***************************************************************************
@@ -404,7 +410,12 @@ _SGClear:
         inc     re
         glo     re
         bnz     _SGClear
-        ldx(re,Banner)                  ; RE := Banner
+
+        ldi 	>Banner                 ; RE := Banner
+		phi		re
+		ldi 	<Banner
+		plo 	re
+
         ldi     2*8+1                   ; RC := Banner Position
         plo     rc
 _CopyBanner:
@@ -476,13 +487,13 @@ MainLoop:
 ;                             Move the paddles
 ; ***************************************************************************
 
-        ldi     Low(BatTmr)             ; time to move the bats
+        ldi     <(BatTmr)             ; time to move the bats
         plo     rf
         ldn     rf
         bnz     _EndMovePaddles
         ldi     BatSpeed
         str     rf
-        ldi     Low(Paddles)            ; set RF to point to the paddles
+        ldi     <(Paddles)            ; set RF to point to the paddles
         plo     rf
 _MovePaddles:
         ghi     rf                      ; copy RF to RD, points to position
@@ -569,7 +580,7 @@ _EndMovePaddles:
 ;                               Move the Ball
 ; ***************************************************************************
 
-        ldi     Low(BallTmr)            ; read the ball timer
+        ldi     <(BallTmr)            ; read the ball timer
         plo     rf
         ldn     rf
         bnz     _EndMoveBall
@@ -577,7 +588,7 @@ _EndMovePaddles:
         str     rf
         sep     r4                      ; erase the old ball
 
-        ldi     Low(BallYI)+1           ; prepare to move coordinates
+        ldi     <(BallYI)+1           ; prepare to move coordinates
         plo     rf
 _AdjustCoords:
         dec     rf
@@ -605,19 +616,19 @@ _AdjustCoords:
         xri     7
         bz      _EndMoveBall
 
-        ldi     Low(BallX)              ; read the real X position
+        ldi     <(BallX)              ; read the real X position
         plo     rf
         ldn     rf
         bz      _WallBounce             ; if 0 or 63 then bouncing off a wall
         xri     63                      ; otherwise bouncing off a bat, so
-        lbnz    _AdjustYI               ; need to adjust YI
+        bnz    _AdjustYI               ; need to adjust YI
 
 _WallBounce:
-        ldi     Low(BallXI)             ; horizontal bounce
+        ldi     <(BallXI)             ; horizontal bounce
         br      _Bounce
 
 _VertBounce:                            ; vertical bounce
-        ldi     Low(BallYI)
+        ldi     <(BallYI)
 _Bounce:
         plo     rf                      ; bounce the value
         ldn     rf                      ; read it
@@ -626,12 +637,12 @@ _Bounce:
         ldi     3                       ; Short Beep
         str     ra
 _EndMoveBall:
-        ldi     Low(BallX)              ; Read new ball X position
+        ldi     <(BallX)              ; Read new ball X position
         plo     rf                      ; (point RF *and* RC)
         plo     rc
         ldn     rf
         ani     $C0                     ; if off either left or right
-        lbz     MainLoop
+        bz     MainLoop
         sep     r4                      ; Erase the ball
         ldi     30                      ; Long Beep
         str     ra
@@ -669,7 +680,7 @@ _AdjustYI:
         ldn     rd                      ; read the paddle
         plo     rf                      ; RF now points to the paddle record
         lda     rf                      ; read the address, point to height
-        lbz     _WallBounce             ; (safety) no paddle there.....
+        bz     _WallBounce             ; (safety) no paddle there.....
         ldn     rf                      ; read the height
         shr                             ; divide by 2
         shl                             ; multiply by 8
@@ -690,11 +701,11 @@ _AdjustYI:
         bdf     _SetYI
         ldi     $01
 _SetYI: phi     rb
-        ldi     Low(BallYI)
+        ldi     <(BallYI)
         plo     rf
         ghi     rb
         str     rf
-        lbr     _WallBounce
+        br     _WallBounce
 
         .org    07FFh                   ; fill it
         .db     0FFh

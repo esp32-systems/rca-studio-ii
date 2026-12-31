@@ -48,7 +48,7 @@ A line is 14 machine cycles, and in each line of the picture it takes 8 bytes by
 - EF1 is asserted in the 4 lines before the picture, and in its last 4.
 - DMA is asked for from cycle 2 of a line until cycle 10. It starts when the CPU has finished its instruction.
 - **At cycle 0, if the CPU isn't executing, the line is a cycle shorter.** That puts them in step : an instruction is a fetch and an execute, 2 cycles, and the line is then an even number of them. A long branch is 3.
-- From the interrupt being taken to the first DMA is 29 cycles, so an interrupt routine has just that to set R0.
+- From the interrupt being taken to the first DMA is 29 cycles, so an interrupt routine has just that to set R0. A 3 cycle instruction just before the interrupt leaves it a cycle or two short, which is why RCA said not to use them in a program with a display (the exception is `NOP` in the interrupt routine). With the Studio II's ROM the first row is then sent from the end of the memory of the last picture, and so are the rest.
 
 ## The Studio II's beep
 
