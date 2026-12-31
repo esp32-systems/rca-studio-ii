@@ -35,6 +35,14 @@ Baseball, Biorhythm, Grand Pack, Game Pack and the Studio II 5 game set showed a
 
 The tester cartridge for the Studio III starts, but MAME can't read its file, and it wasn't gone into.
 
+## On the board
+
+All four consoles at full speed, with every field drawn : 60.2 a second, and 50.2 on the European one. It takes about 6% of core 0, and flat out it is 20 times real speed. Space Invaders, the Visicom's road game, the menu and the debugger were seen. The owner tried it there, and it seemed fine.
+
+## On Windows
+
+It was run with Wine. A game of each console had the same picture as on Linux, dot for dot. GitHub starts it on Windows itself.
+
 ## The sound
 
 It was measured, not listened to. The Studio II's beep falls from 571Hz to 492, as its circuit should. The Studio III's tone is right for three numbers, to 1%.

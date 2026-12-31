@@ -2,7 +2,7 @@
 
 For whoever picks this up. Read it first, then `plans.md`.
 
-**It works** on the PC, with all four consoles and every cartridge at hand. `plans.md` has what is left, and `../validation.md` what was tried.
+**It works** on the PC, and on the board at full speed, with all four consoles and every cartridge at hand. `plans.md` has what is left, and `../validation.md` what was tried.
 
 ## The rules
 
