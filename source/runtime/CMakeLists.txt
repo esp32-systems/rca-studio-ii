@@ -52,9 +52,11 @@ include_directories(include)
 set(LIBDIR ${ROOTDIR}/components)
 #
 #       The parts that all the emulators share are a submodule, source/shared. It is fetched if the
-#       clone was made without it. A part that is in components here as well is used from here.
+#       clone was made without it. Its systems directory has the display, USB and so on, and parts the
+#       chips. One that is in components here as well is used from here.
 #
-set(SHARED_DIR ${ROOTDIR}/shared/components)
+set(SHARED_DIR ${ROOTDIR}/shared/systems)
+set(PARTS_DIR ${SHARED_DIR}/../parts)
 if (NOT EXISTS ${SHARED_DIR}/common)
     execute_process(COMMAND git submodule update --init source/shared WORKING_DIRECTORY ${ROOTDIR}/..)
     if (NOT EXISTS ${SHARED_DIR}/common)
@@ -66,8 +68,10 @@ include_directories(${LIBDIR}/include)
 foreach(part common display usb keyboard hid sound storage roms network cpu1802 studio2 control)
     if (EXISTS ${LIBDIR}/${part})
         include_directories(${LIBDIR}/${part}/include)
-    else()
+    elseif (EXISTS ${SHARED_DIR}/${part})
         include_directories(${SHARED_DIR}/${part}/include)
+    else()
+        include_directories(${PARTS_DIR}/${part}/include)
     endif()
 endforeach()
 

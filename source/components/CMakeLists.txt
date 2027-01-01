@@ -17,9 +17,11 @@
 
 #
 #       The parts that all the emulators share are a submodule, source/shared. It is fetched if the
-#       clone was made without it. A part that is in components here as well is used from here.
+#       clone was made without it. Its systems directory has the display, USB and so on, and parts the
+#       chips. One that is in components here as well is used from here.
 #
-set(SHARED_DIR ${CMAKE_CURRENT_LIST_DIR}/../shared/components)
+set(SHARED_DIR ${CMAKE_CURRENT_LIST_DIR}/../shared/systems)
+set(PARTS_DIR ${SHARED_DIR}/../parts)
 if (NOT EXISTS ${SHARED_DIR}/common)
     execute_process(COMMAND git submodule update --init source/shared WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/../..)
     if (NOT EXISTS ${SHARED_DIR}/common)
@@ -35,6 +37,9 @@ foreach(part ${LIBRARY_PARTS})
     set(part_dir ${CMAKE_CURRENT_LIST_DIR}/${part})
     if (NOT EXISTS ${part_dir})
         set(part_dir ${SHARED_DIR}/${part})
+    endif()
+    if (NOT EXISTS ${part_dir})
+        set(part_dir ${PARTS_DIR}/${part})
     endif()
     file(GLOB_RECURSE part_sources ${part_dir}/src/*.c ${part_dir}/src/*.[sS])
     list(APPEND LIBRARY_SOURCES ${part_sources})
