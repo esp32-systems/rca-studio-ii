@@ -13,4 +13,4 @@
 
 `python3 source/tests/mame/compare.py <console> <cartridge or directory>` compares the memory of a cartridge's picture with MAME's. It needs MAME, and the real ROMs.
 
-`make -C source/components/cpu1802/test` : the CDP1802, 3.2 million checks.
+`make -C source/shared/parts/1802/test` : the CDP1802, 3.2 million checks.
