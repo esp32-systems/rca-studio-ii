@@ -74,7 +74,7 @@ It needs a C compiler, CMake and SDL3. `build/studio2 --help` lists the options.
 
 F7 lists them, with their titles. RETURN starts one. A letter goes to the next name that starts with it. ESC closes the list. They are `.st2` files, or plain copies of the ROM, `.bin` or `.rom`. A file in red isn't a good one, and its title says why.
 
-It looks in `/rca-studio-ii` first. The last one chosen here is in again the next time, until "Take it out".
+It looks in `/software/rca-studio-ii` first. The last one chosen here is in again the next time, until "Take it out".
 
 A Visicom's cartridge makes the console a Visicom, and any other makes a Visicom a Studio II. **Nothing says whether one is for the Studio II or the III**, so choose : one for the III has no colour on a II, and may not run. Those for the II run on a III, in white.
 
@@ -91,7 +91,7 @@ A Visicom's cartridge makes the console a Visicom, and any other makes a Visicom
 
 ## The menu
 
-Arrow keys move and change, and RETURN chooses. The console stops while it is open. What you choose is kept in `studio2.cfg`, which is in `/rca-studio-ii` on the board.
+Arrow keys move and change, and RETURN chooses. The console stops while it is open. What you choose is kept in `studio2.cfg`, which is in `/software/rca-studio-ii` on the board.
 
 - **Console** : it turns off and on when this changes. Those that there is no ROM for are missed out.
 - **CDP1802** : "Turbo" gives it all the time that there is. The picture and the tone keep their speed.
