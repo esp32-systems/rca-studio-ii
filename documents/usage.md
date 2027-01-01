@@ -6,8 +6,8 @@ It is an RCA Studio II, a Studio III or a Visicom COM-100 : a CDP1802 at 1.76MHz
 
 ## Playing
 
-1. Choose the console, with "Console" in the menu (Print Screen).
-2. Put a cartridge in, with "Cartridge" in the menu (Print Screen), or leave it empty for the games that are built in.
+1. Choose the console, with "Console" in the menu (Ctrl-F11).
+2. Put a cartridge in, with "Cartridge" in the menu (Ctrl-F11), or leave it empty for the games that are built in.
 3. Press a number on the left keypad, usually 1. Some cartridges start by themselves, and some ask.
 4. To choose another, press CLEAR, which is **Delete** or **Backspace**, and then its number.
 
@@ -83,7 +83,7 @@ A Visicom's cartridge makes the console a Visicom, and any other makes a Visicom
 
 | | |
 | --- | --- |
-| Print Screen | The menu |
+| Ctrl-F11 | The menu |
 | Delete, Backspace | CLEAR |
 | Scroll Lock | The debugger |
 | Ctrl-F12 | Turbo |
@@ -120,7 +120,7 @@ It shows the registers, the program and memory. `LN` is the line of the picture 
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts cartridges, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. In the Windows and Linux downloads it is beside the emulator, as `control.py`, and needs Python 3. It copies files, starts cartridges, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
 control.py shot   save the display, as shot.png

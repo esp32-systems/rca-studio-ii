@@ -12,7 +12,7 @@ Options :
   -dump <f>        save the 64K that the CPU sees when it closes
   -samples <f>     save the sound : 16 bit samples, two channels, 48000Hz
 
-Print Screen or F10 is the menu, F7 the cartridges, and Scroll Lock the debugger.
+Ctrl-F11 is the menu, and Scroll Lock the debugger.
 Delete or Backspace is CLEAR, Ctrl-Escape restarts it, and Ctrl-F12 is turbo.
 The keypads are 1 2 3, Q W E, A S D and X, and 7 8 9, U I O, J K L and comma, or
 the numeric keypad.
