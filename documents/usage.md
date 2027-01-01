@@ -6,8 +6,8 @@ It is an RCA Studio II, a Studio III or a Visicom COM-100 : a CDP1802 at 1.76MHz
 
 ## Playing
 
-1. Choose the console, with "Console" in the menu (F10).
-2. Put a cartridge in, with F7, or leave it empty for the games that are built in.
+1. Choose the console, with "Console" in the menu (Print Screen).
+2. Put a cartridge in, with "Cartridge" in the menu (Print Screen), or leave it empty for the games that are built in.
 3. Press a number on the left keypad, usually 1. Some cartridges start by themselves, and some ask.
 4. To choose another, press CLEAR, which is **Delete** or **Backspace**, and then its number.
 
@@ -72,7 +72,7 @@ It needs a C compiler, CMake and SDL3. `build/studio2 --help` lists the options.
 
 ## Cartridges
 
-F7 lists them, with their titles. RETURN starts one. A letter goes to the next name that starts with it. ESC closes the list. They are `.st2` files, or plain copies of the ROM, `.bin` or `.rom`. A file in red isn't a good one, and its title says why.
+"Cartridge", in the menu, lists them, with their titles. RETURN starts one. A letter goes to the next name that starts with it. ESC closes the list. They are `.st2` files, or plain copies of the ROM, `.bin` or `.rom`. A file in red isn't a good one, and its title says why.
 
 It looks in `/software/rca-studio-ii` first. The last one chosen here is in again the next time, until "Take it out".
 
@@ -82,8 +82,7 @@ A Visicom's cartridge makes the console a Visicom, and any other makes a Visicom
 
 | | |
 | --- | --- |
-| Print Screen, F10 | The menu |
-| F7 | The cartridges |
+| Print Screen | The menu |
 | Delete, Backspace | CLEAR |
 | Scroll Lock | The debugger |
 | Ctrl-F12 | Turbo |
